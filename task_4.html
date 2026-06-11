@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h1>Flower</h1>
+    <div style="display: flex; flex-direction: column;">
+        <div style="display: flex;">The flower is an:&nbsp;<div id="type"></div></div>
+        <div style="display: flex;">It's&nbsp;<div id="color"></div></div>
+        <div style="display: flex;">We have&nbsp;<div id="amount"></div>&nbsp;in stock</div>
+        <div style="display: flex;">You can&nbsp;<div id="inStore"></div>&nbsp;by them in store</div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; margin-top: 10px;">
+        <div style="display: flex;"><p>Type:&nbsp;</p><input type="text" id="type_input"></div>
+        <br>
+        <div style="display: flex;"><p>Color:&nbsp;</p><input type="text" id="color_input"></div>
+        <br>
+        <div style="display: flex;"><p>Amount:&nbsp;</p><input type="text" id="amount_input"></div>
+        <br>
+        <div style="display: flex;"><p>Is in Store:&nbsp;</p><input type="checkbox" id="inStore_input"></div>
+    </div>
+
+    <button onclick="funk()">click</button>
+    <p id="result"></p>
+
+    <script type="text/javascript">
+        class Flower {
+            constructor(type, color, amount, inStore) {
+                this.type = type
+                this.color = color
+                this.amount = amount
+                this.inStore = inStore
+            }
+            changeType(val) {
+                this.type = val
+            }
+            changeColor(val) {
+                this.color = val
+            }
+            changeAmount(val) {
+                this.amount = val
+            }
+            changeInStore(val) {
+                this.inStore = val
+            }
+        }
+        let flower = new Flower('rose', 'red', 10, false)
+        populate()
+        function funk() {
+            flower.changeType(document.getElementById('type_input').value)
+            flower.changeColor(document.getElementById('color_input').value)
+            flower.changeAmount(document.getElementById('amount_input').value)
+            flower.changeInStore(document.getElementById('inStore_input').checked)
+            populate()
+            console.log(flower)
+        }
+        function populate() {
+            document.getElementById('type').innerHTML = flower.type
+            document.getElementById('color').innerHTML = flower.color
+            document.getElementById('amount').innerHTML = flower.amount
+            document.getElementById('inStore').innerHTML = flower.inStore ? '' : 'NOT'
+        }
+    </script>
+</body>
+</html>

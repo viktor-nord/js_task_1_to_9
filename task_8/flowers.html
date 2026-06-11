@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!--    Simple example how to use Javascript and DOM
+        Using javascript to change picture of flower
+
+        Here, Css styling has been used directly for the elements. 
+        Not so in real life !!!! 
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2Flowers</title>
+    <link rel="stylesheet" href="testi.css">
+	<script>
+        let keep = false
+        function keepList() {
+            keep = !keep
+        }
+        function toggleDropDown(val) {
+            if (val == 'open') {
+                document.getElementById('drop_down_closed').style.display = 'none'
+                document.getElementById('drop_down_open').style.display = 'flex'
+            } else {
+                document.getElementById('drop_down_closed').style.display = 'flex'
+                document.getElementById('drop_down_open').style.display = 'none'
+                document.getElementById('imgPath').src = `img/Rose-${val}.jpg`
+                const newElement = document.createElement('li')
+                newElement.innerHTML = val
+                document.getElementById('noticeList').appendChild(newElement)
+            }
+        }
+        function imageHover(is_hover) {
+            const img = document.getElementById('imgPath')
+            let width = img.width
+            if (is_hover) {
+                const myInterval = setInterval(tick, 1)
+                function tick() {
+                    if (width > 165) {
+                        clearInterval(myInterval)
+                    } else {
+                        val = 0.1
+                        img.style.width = `${width + val}px`
+                        width += val
+                    }
+                }
+            } else {
+                if (keep == false) {
+                    document.getElementById('noticeList').innerHTML = ''
+                }
+                const myInterval = setInterval(tick, 1)
+                function tick() {
+                    if (width < 150) {
+                        clearInterval(myInterval)
+                    } else {
+                        val = -0.1
+                        img.style.width = `${width + val}px`
+                        width += val
+                    }
+                }
+
+            }
+        }
+
+    </script>
+     <!-- this way if script is not inside HTML page -->
+    <!-- <script type="module" src="navi.js" ></script> -->
+    
+</head>
+<body>
+    <header><h1>Roses</h1></header>
+        <div style="display: flex; justify-content: center; align-items: center;">
+            <p style="align-self: flex-start;">Choose color:</p> 
+            <div 
+                id="drop_down_container" 
+                style="display: flex; border: 1px solid black; border-radius: 4px; width: 80px; min-height: 25px;"
+            >
+                <button 
+                    style="display: flex; border: flex; background: none; justify-content: center; align-items: center; border: none;"
+                    onclick="toggleDropDown('open')"
+                    id="drop_down_closed"
+                >
+                    <p style="margin: 0px 10px;">Pink</p>
+                    <div style="width: 15px; height: 15px; margin-bottom: 8px; transform: rotate(45deg); border-bottom: 1px solid black; border-right: 1px solid black;"></div>
+                </button>
+                <div 
+                    class="drop_down_open"
+                    id="drop_down_open"
+                    style="display: none;"
+                >
+                    <li><button onclick="toggleDropDown('pink')">Pink</button></li>
+                    <li><button onclick="toggleDropDown('red')">Red</button></li>
+                    <li><button onclick="toggleDropDown('yellow')">Yellow</button></li>
+                </div>
+            </div>
+        </div>
+    </div>
+     <div class="picture drpDwn">
+        <img class="drpDwn" id="imgPath" onmouseover="imageHover(true)" onmouseleave="imageHover(false)" src="img/Rose-yellow.jpg">   
+    </div>
+    <button onclick="keepList()">keep list</button>
+    <ul class= "drpDwn" id="noticeList">
+    </ul>
+</body>
+</html>

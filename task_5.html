@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <p>click for time</p>
+    <button onclick="funk()">prompt</button>
+    <p id="result"></p>
+
+    <script type="text/javascript">
+        function funk() {
+            let time = new Date()
+            const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+            text = `${days[time.getDay()]} ${time.getFullYear()}-${time.getMonth()}-${time.getDate()} `
+            document.getElementById("result").innerHTML = text
+            console.log(text)
+        }
+    </script>
+</body>
+</html>

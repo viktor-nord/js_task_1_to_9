@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <p>Click button for array</p>
+    <button onclick="funk()">click</button>
+    <p id="result"></p>
+
+    <script type="text/javascript">
+        const arr = ['dog', 'horse', 'cow']
+        function funk() {
+            let newArr = arr.map((x) => x)
+            newArr.push('cat')
+            newArr.push('sheep')
+            newArr.forEach(el => {
+                document.getElementById("result").innerHTML += el + ' '            
+            });
+            console.log(`new array does ${newArr.includes('dog') ? '' : 'not '}include dog`)
+            console.log(`new array does ${newArr.includes('dogz') ? '' : 'not '}include dogz`)
+        }
+    </script>
+</body>
+</html>

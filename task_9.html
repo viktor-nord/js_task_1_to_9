@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!-- Use this Html-page if you want -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON API Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            text-align: center;
+        }
+        img {
+            max-width: 500px;
+            height: auto;
+        }
+        .container {
+            display: block;
+            gap: 20px;
+            justify-content: center;
+            justify-items: center;
+        }
+        #info {
+            margin-top: 20px;
+            font-size: 1em;
+            text-align: left;
+        }
+    </style>
+    <script>
+        getData()
+        async function getData() {
+            let x = await fetch('https://pokeapi.co/api/v2/pokemon')
+            let y = await x.text()
+            let res = JSON.parse(y).results
+            let dropdown = document.getElementById('dropdown')
+            res.forEach(el => {
+                tag = document.createElement('option')
+                tag.innerHTML = el.name
+                tag.value = el.url
+                dropdown.appendChild(tag)
+            });
+        }
+        async function pickPokemon() {
+            let options = document.getElementById("dropdown").childNodes
+            let url = null
+            options.forEach(el => {
+                if (el.selected) {
+                    url = el.value
+                }
+            });
+            if (url) {
+                pokemon = await getPokemonData(url)
+                document.getElementById('noPicture').style.display = 'none'
+                document.getElementById('image').style.display = 'flex'
+                document.getElementById('image').src = pokemon.sprites.front_default
+                document.getElementById('image').alt = pokemon.sprites.back_default
+                document.getElementById('name').innerHTML = pokemon.name
+                document.getElementById('height').innerHTML = pokemon.height
+                document.getElementById('weight').innerHTML = pokemon.weight
+                document.getElementById('exp').innerHTML = pokemon.base_experience
+                document.getElementById('abilities').innerHTML = ''
+                for (i=0;i<pokemon.abilities.length;i++) {
+                    if (i < pokemon.abilities.length - 1) {
+                        val = pokemon.abilities[i].ability.name + ', '
+                    } else {
+                        val = pokemon.abilities[i].ability.name
+                    }
+                    document.getElementById('abilities').innerHTML += val
+                }
+            } else {
+                document.getElementById('noPicture').style.display = 'flex'
+                document.getElementById('image').style.display = 'none'
+                document.getElementById('name').innerHTML = ''
+                document.getElementById('height').innerHTML = ''
+                document.getElementById('weight').innerHTML = ''
+                document.getElementById('exp').innerHTML = ''
+                document.getElementById('abilities').innerHTML = ''
+            }
+        }
+        async function getPokemonData(url) {
+            let x = await fetch(url)
+            let y = await x.text()
+            let res = JSON.parse(y)
+            return res
+        }
+        function flipImage() {
+            let img = document.getElementById('image')
+            let front = img.src
+            let back = img.alt
+            img.src = back
+            img.alt = front
+        }
+    </script>
+</head>
+<body>
+    <h1>Pokemon (Json Api test)</h1>
+​
+    <div class="container">
+        <div>
+            <Label>Select a Pokemon:</Label>
+            <select id="dropdown" title="Select a Pokemon" onchange="pickPokemon()">
+                <option value="">-- choose --</option>
+            </select>
+        </div>        
+        <div>
+            <img id="image" src="" alt="Pokemons picture" title="Click to toggle sprite" style="display:none;">
+            <span id = "noPicture">Choose something </span>
+        </div>
+        <div id="info" style="display: flex; flex-direction: column;">
+            <span style="font-weight: bold;">Name:&nbsp;<span style="font-weight: normal;" id="name"></span></span>
+            <span style="font-weight: bold;">Height:&nbsp;<span style="font-weight: normal;" id="height"></span></span>
+            <span style="font-weight: bold;">Weight:&nbsp;<span style="font-weight: normal;" id="weight"></span></span>
+            <span style="font-weight: bold;">Base Experience:&nbsp;<span style="font-weight: normal;" id="exp"></span></span>
+            <span style="font-weight: bold;">Abilities:&nbsp;<span style="font-weight: normal;" id="abilities"></span></span>
+        </div>
+        <button onclick="flipImage()">Flip image</button>
+    </div>
+        
+    <script src="JsonRestPokemon.js"></script>
+</body>
+</html>

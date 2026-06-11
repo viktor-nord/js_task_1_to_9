@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <p>click for prompt</p>
+    <button onclick="funk()">prompt</button>
+
+    <p id="reult"></p>
+
+    <script type="text/javascript">
+        function funk() {
+            let age = prompt('Enter your age')
+            let text = ''
+            let num = parseInt(age)
+            if (num < 18) {
+                text = 'to young'
+            } else if (num > 22) {
+                text = 'to old'
+            } else if (num > 17 && num < 23) {
+                text = 'correct age'
+            } else {
+                text = 'something went wrong'
+            }
+            document.getElementById("reult").innerHTML = text
+            console.log(text)
+        }
+    </script>
+</body>
+</html>

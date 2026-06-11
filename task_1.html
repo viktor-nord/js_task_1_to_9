@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <p>start typing</p>
+    <p id="myInput" style="width: 300px; height: 30px; background-color: antiquewhite; border-radius: 5px; border: 1px solid black;" ></p>
+    <button onclick="funk()">click me</button>
+
+    <script type="text/javascript">
+        document.addEventListener('keydown', (event) => {
+            document.getElementById('myInput').innerHTML += event.key
+        })
+        function funk() {
+            val = document.getElementById('myInput').innerHTML
+            if (val.includes('paja')) {
+                console.log('word does include paja')
+            } else {
+                console.log('word does not include paja')
+            }
+            let counter = 0
+            let newString = ""
+            for (i=0; i<val.length; i++) {
+                counter ++
+                if (counter == 3){
+                    newString += val[i] == 'a' ? '*' : val[i]
+                    counter = 0
+                }
+            }
+            console.log(`new string is: ${newString.toUpperCase()}`)
+        }
+    </script>
+</body>
+</html>
